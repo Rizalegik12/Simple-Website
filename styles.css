@@ -1,0 +1,263 @@
+:root {
+  --header-height: 64px; /* ubah kalau headermu beda */
+  --container-max: 1200px;
+  --green: #2f8a2f;
+}
+
+/* reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background-color: #d7e7c1;
+  line-height: 1.4;
+}
+
+/* header / nav */
+header {
+  background-color: #f8f8f8;
+  height: var(--header-height);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between; /* space-between lebih rapi dari space-around */
+  align-items: center;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+/* logo */
+.logo h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: inherit;
+}
+.logo span {
+  color: var(--green);
+  font-style: italic;
+  font-weight: 600;
+}
+
+/* nav list */
+ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  align-items: center;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding: 0.25rem 0.4rem;
+}
+
+/* home section & gambar */
+#home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - var(--header-height));
+  padding: 2rem;
+  gap: 2rem;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  margin-top: var(--header-height); /* mencegah tertutup header */
+}
+
+/* konten image & text */
+.home-img {
+  flex: 1 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.home-img img {
+  width: 100%;
+  height: auto;
+  max-width: 520px; /* batasi supaya tidak terlalu besar di desktop */
+  object-fit: cover;
+  border-radius: 20px;
+  aspect-ratio: 16/10; /* jaga rasio tetap */
+  display: block;
+}
+
+.home-text {
+  flex: 1 1 320px;
+}
+.home-text h1 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+.home-text p {
+  font-size: 1.05rem;
+  margin-bottom: 1.2rem;
+}
+.btn {
+  display: inline-block;
+  background-color: var(--green);
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn:hover {
+  background-color: #166a16;
+}
+
+/* about */
+#about {
+  margin-top: -5rem;
+}
+
+.about-text {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+.about-text h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+.about-text p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* ============ MENU ============ */
+#menu {
+  padding: var(--header-height) 2rem;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  text-align: center;
+}
+
+#menu h2 {
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+}
+
+.menu-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  justify-content: center;
+}
+
+.menu-item {
+  background-color: #f8f8f8;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  text-align: left;
+  padding-bottom: 0rem;
+}
+
+.menu-item img {
+  width: 100%;
+  height: 200px; /* atur tinggi gambar */
+  object-fit: cover; /* pastikan gambar mengisi ruang tanpa terdistorsi */
+  aspect-ratio: 16/9;
+}
+
+.menu-item{
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-item:hover {
+  transform: scale(1.05);
+}
+
+.menu-item h3 {
+  font-size: 1.4rem;
+  margin: 1rem 1rem 0.5rem;
+}
+
+.menu-item p {
+  font-size: 1rem;
+  color: #555;
+  margin: 0 1rem 1rem;
+}
+
+.menu-item .price {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--green);
+  margin: 0 1rem;
+}
+
+
+/* ============ MOBILE ============ */
+@media (max-width: 768px) {
+  /* lebih compact header/nav */
+  nav {
+    padding: 1rem;
+  }
+  .logo h1 {
+    font-size: 1.0rem;
+  }
+  a {
+    font-size: 1rem;
+  }
+  ul {
+    gap: 1rem;
+  }
+
+  /* stack konten, gambar di atas (atau ganti order jika mau) */
+  #home {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.2rem;
+    gap: 1rem;
+    min-height: calc(100vh - var(--header-height));
+  }
+
+  .home-img {
+    width: 100%;
+    max-width: 420px;
+  }
+  .home-img img {
+    max-width: 100%;
+    border-radius: 14px;
+    aspect-ratio: 16/10;
+  }
+
+  .home-text {
+    padding: 0 0.5rem;
+  }
+  .home-text h1 {
+    font-size: 1.6rem;
+  }
+  .home-text p {
+    font-size: 1rem;
+  }
+
+  #menu {
+    padding: var(--header-height) 1rem;
+  }
+
+  #menu h2 {
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+  }
+}
